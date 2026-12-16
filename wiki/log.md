@@ -29,3 +29,8 @@
 - Disposition: Update
 - Raw: raw/python/2026-07-07-functools-deep-dive-lru-cache-reduce-partial.md
 - Updated: Python Decorators
+
+## [2026-12-16] ingest | Python Decorators
+- Disposition: Update
+- Raw: raw/python/2026-09-01-primer-on-python-decorators.md
+- Updated: Python functools

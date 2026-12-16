@@ -1,7 +1,7 @@
 # Python functools
 
-> Sources: FuncMage Chronicles project document, Unknown; Real Python (John Sturtz), 2026-10-11; Guvi (Vishalini Devarajan), 2026-07-07
-> Raw: [funcmage-functional-programming.md](../../raw/python/funcmage-functional-programming.md); [2026-10-11-functional-programming-in-python-when-and-how-to-use-it.md](../../raw/python/2026-10-11-functional-programming-in-python-when-and-how-to-use-it.md); [2026-07-07-functools-deep-dive-lru-cache-reduce-partial.md](../../raw/python/2026-07-07-functools-deep-dive-lru-cache-reduce-partial.md)
+> Sources: FuncMage Chronicles project document, Unknown; Real Python (John Sturtz), 2026-10-11; Guvi (Vishalini Devarajan), 2026-07-07; Real Python (Geir Arne Hjelle), 2026-09-01
+> Raw: [funcmage-functional-programming.md](../../raw/python/funcmage-functional-programming.md); [2026-10-11-functional-programming-in-python-when-and-how-to-use-it.md](../../raw/python/2026-10-11-functional-programming-in-python-when-and-how-to-use-it.md); [2026-07-07-functools-deep-dive-lru-cache-reduce-partial.md](../../raw/python/2026-07-07-functools-deep-dive-lru-cache-reduce-partial.md); [2026-09-01-primer-on-python-decorators.md](../../raw/python/2026-09-01-primer-on-python-decorators.md)
 > Updated: 2026-12-16
 
 ## Overview
@@ -27,7 +27,7 @@ print(fibonacci(50))  # Instant, despite exponential recursion
 Without it, `fibonacci(50)` makes over 2^50 recursive calls; with it, each unique `n` is computed once.
 
 - `fibonacci.cache_info()` returns `CacheInfo(hits=48, misses=51, maxsize=None, currsize=51)`; `fibonacci.cache_clear()` empties the cache.
-- `maxsize=None` means unlimited caching; a numeric `maxsize` enables Least Recently Used eviction.
+- `maxsize=None` means unlimited caching; a numeric `maxsize` enables Least Recently Used eviction. The default is `maxsize=128`, and `@functools.cache` is equivalent to `maxsize=None`.
 - Arguments must be **hashable**: lists, dicts, and sets raise `TypeError` (convert to `tuple`/`frozenset` first).
 
 ## reduce: cumulative computation
