@@ -1,7 +1,7 @@
 # Python Higher-Order Functions
 
-> Sources: FuncMage Chronicles project document, Unknown
-> Raw: [funcmage-functional-programming.md](../../raw/python/funcmage-functional-programming.md)
+> Sources: FuncMage Chronicles project document, Unknown; Real Python (Andre Burgaud), 2026-12-11; Real Python (John Sturtz), 2026-10-11; GeeksforGeeks, 2026-07-01
+> Raw: [funcmage-functional-programming.md](../../raw/python/funcmage-functional-programming.md); [2026-12-11-how-to-use-python-lambda-functions.md](../../raw/python/2026-12-11-how-to-use-python-lambda-functions.md); [2026-10-11-functional-programming-in-python-when-and-how-to-use-it.md](../../raw/python/2026-10-11-functional-programming-in-python-when-and-how-to-use-it.md); [2026-07-01-higher-order-functions-in-python.md](../../raw/python/2026-07-01-higher-order-functions-in-python.md)
 > Updated: 2026-12-16
 
 ## Overview
@@ -52,6 +52,45 @@ Combined spell result: Fireball hits Dragon, Heals Dragon
 Testing power amplifier...
 Original: 10, Amplified: 30
 ```
+
+## Functions as first-class citizens
+
+In Python, functions have the same characteristics as values like strings and numbers:
+
+- Assign a function to a variable and call it through either name.
+- Print it, put it in a list, or use it as a dictionary key.
+- Pass it to another function as an argument (a **callback**), or return it from a function.
+
+A function that takes another function as an argument or returns one is a **higher-order function**. Passing the function *object* matters: writing `outer(inner)` passes the function, while `outer(inner())` passes its return value.
+
+## Common patterns
+
+- **Accepting a function**: `process(func)` calls `func("python")`; `apply(func, x)` calls `func(x)`.
+- **Returning a function**: `multiplier(n)` returns `lambda x: x * n`, so `double = multiplier(2)` and `triple = multiplier(3)` give `double(5) == 10` and `triple(5) == 15`. The returned lambda remembers `n` from the enclosing scope.
+
+## Built-in higher-order functions
+
+- `map(func, iterable)` applies `func` to every element: `list(map(lambda x: x ** 2, [1, 2, 3, 4]))` → `[1, 4, 9, 16]`.
+- `filter(func, iterable)` keeps elements satisfying the condition: `list(filter(lambda x: x % 2 == 0, [1, 2, 3, 4, 5, 6]))` → `[2, 4, 6]`.
+- `sorted(iterable, key=func)` orders elements by the key function: `sorted(["python", "java", "javascript"], key=len)` → `['java', 'python', 'javascript']`.
+
+## Applications: closures and decorators
+
+Higher-order functions underpin two common techniques:
+
+- **Closures** — `create_counter(start)` returns `increment()`, which keeps `count` alive via `nonlocal` after the outer call ends: calls return `6`, `7`, `8` for `start=5`.
+- **Decorators** — `display_message(func)` returns a `wrapper()` that runs code before and after `func()`; `@display_message` on `greet()` prints `Starting task...`, `Welcome!`, `Task completed.`
+
+## Lambdas as higher-order functions
+
+A lambda can itself be a higher-order function when it takes a function as an argument:
+
+```python
+high_ord_func = lambda x, func: x + func(x)
+high_ord_func(2, lambda x: x * x)  # 6
+```
+
+More commonly, lambdas are the short functions *passed into* built-in higher-order functions: `map()`, `filter()`, `functools.reduce()`, and key functions like `sorted()`, `min()`, and `max()`.
 
 ## Reflection questions from the source
 

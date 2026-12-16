@@ -1,21 +1,41 @@
 # Functional Programming in Python
 
-> Sources: FuncMage Chronicles project document, Unknown
-> Raw: [funcmage-functional-programming.md](../../raw/python/funcmage-functional-programming.md)
+> Sources: FuncMage Chronicles project document, Unknown; Real Python (John Sturtz), 2026-10-11
+> Raw: [funcmage-functional-programming.md](../../raw/python/funcmage-functional-programming.md); [2026-10-11-functional-programming-in-python-when-and-how-to-use-it.md](../../raw/python/2026-10-11-functional-programming-in-python-when-and-how-to-use-it.md)
 > Updated: 2026-12-16
 
 ## Overview
 
-Functional programming in Python treats functions as first-class values that can be passed around, stored in variables, and transformed like any other data. The FuncMage project document (version 3.2) frames this paradigm as five "realms": lambda expressions, higher-order functions, lexical scoping and closures, the `functools` module, and decorators with class methods. The philosophy it stresses is understanding *why* functional patterns are powerful, not just *how* to implement them.
+Functional programming is a paradigm in which the primary method of computation is the evaluation of pure functions. A **pure function**'s output follows solely from its input values, with no observable side effects; a functional program proceeds by nested or composed function calls without changing state or mutable data. Python isn't primarily a functional language, but it supports the style well enough to use it where it helps.
 
-## Core ideas
+## Why use it
 
-- **First-class functions** — functions can be passed as arguments, returned from other functions, and stored in data structures.
-- **Purity where practical** — the project forbids global variables, asking students to "embrace functional purity when possible" and maintain state through closures instead.
-- **Composition** — small functions combine into larger behavior through higher-order functions and decorators.
-- **In-memory data transformation** — file I/O is forbidden; exercises focus on transforming lists, dicts, and strings.
+- **High level** — you describe the result you want rather than the steps to get there.
+- **Transparent** — a pure function's behavior is fully described by its inputs and outputs, which eliminates side effects and eases debugging.
+- **Parallelizable** — routines without side effects can more easily run in parallel.
+
+## How Python supports it
+
+Everything in Python is an object, and functions are no exception: they are **first-class citizens**, with the same stature as strings and numbers.
+
+- You can assign a function to a variable and call it through either name.
+- You can print a function, store it in a list, and even use it as a dictionary key.
+- You can pass a function to another function as an argument (it's then called a **callback**), and return a function from another function.
+
+A function that takes another function as an argument or returns one is a **higher-order function**. Python exposes many built-ins and library helpers this way: `map()`, `filter()`, `functools.reduce()`, and key functions like `sort()`, `sorted()`, `min()`, and `max()`. Decorators are the syntactic shortcut for wrapping one function inside another.
+
+## Core functional tools
+
+- `lambda` — anonymous single-expression functions.
+- `map(<f>, <iterable>)` — applies `<f>` to every element and returns an iterator; with several iterables it applies `<f>` in parallel, consuming them in lockstep.
+- `filter(<f>, <iterable>)` — keeps the elements for which `<f>` is truthy.
+- `functools.reduce(<f>, <iterable>[, <initializer>])` — combines elements two at a time into a single result; an initializer seeds the accumulator.
+
+List comprehensions and generator expressions often replace these constructs with more Pythonic code.
 
 ## The five realms (exercises)
+
+The FuncMage project document (version 3.2) frames the paradigm as five realms:
 
 | Exercise | Realm | File | Focus |
 |----------|-------|------|-------|

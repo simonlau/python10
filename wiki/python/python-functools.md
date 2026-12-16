@@ -1,12 +1,23 @@
 # Python functools
 
-> Sources: FuncMage Chronicles project document, Unknown
-> Raw: [funcmage-functional-programming.md](../../raw/python/funcmage-functional-programming.md)
+> Sources: FuncMage Chronicles project document, Unknown; Real Python (John Sturtz), 2026-10-11
+> Raw: [funcmage-functional-programming.md](../../raw/python/funcmage-functional-programming.md); [2026-10-11-functional-programming-in-python-when-and-how-to-use-it.md](../../raw/python/2026-10-11-functional-programming-in-python-when-and-how-to-use-it.md)
 > Updated: 2026-12-16
 
 ## Overview
 
 The `functools` module is Python's standard-library toolbox for functional programming: it provides `reduce`, `partial`, `lru_cache`, `singledispatch`, `wraps`, and more. The FuncMage document calls these "ancient artifacts" and devotes Exercise 3 (the Ancient Library) to them.
+
+## reduce() in depth
+
+`functools.reduce(<f>, <iterable>)` requires `<f>` to take exactly two arguments: it combines the first two elements, then that result with the third, and so on. An optional `<initializer>` seeds the accumulator:
+
+```python
+reduce(lambda x, y: x + y, [1, 2, 3, 4, 5])       # 15
+reduce(lambda x, y: x + y, [1, 2, 3, 4, 5], 100)  # 115
+```
+
+`reduce()` is a generalized higher-order function: because the result can be any object, not just a scalar, `map()` and `filter()` can be implemented in terms of it. Guido van Rossum disliked `reduce()` enough that it was removed from the built-ins in Python 3 and moved to `functools`; `sum()`, `math.factorial()`, `max()`, and comprehensions usually express the same intent more clearly.
 
 ## Exercise 3: Ancient Library
 
