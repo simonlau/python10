@@ -24,3 +24,8 @@
 ## [2026-12-16] ingest | Python Closures and Lexical Scoping
 - Disposition: Update
 - Raw: raw/python/2024-10-30-python-closures-common-use-cases-and-examples.md
+
+## [2026-12-16] ingest | Python functools
+- Disposition: Update
+- Raw: raw/python/2026-07-07-functools-deep-dive-lru-cache-reduce-partial.md
+- Updated: Python Decorators

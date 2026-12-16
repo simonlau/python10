@@ -1,7 +1,7 @@
 # Python Decorators
 
-> Sources: FuncMage Chronicles project document, Unknown
-> Raw: [funcmage-functional-programming.md](../../raw/python/funcmage-functional-programming.md)
+> Sources: FuncMage Chronicles project document, Unknown; Guvi (Vishalini Devarajan), 2026-07-07
+> Raw: [funcmage-functional-programming.md](../../raw/python/funcmage-functional-programming.md); [2026-07-07-functools-deep-dive-lru-cache-reduce-partial.md](../../raw/python/2026-07-07-functools-deep-dive-lru-cache-reduce-partial.md)
 > Updated: 2026-12-16
 
 ## Overview
@@ -53,6 +53,10 @@ False
 Successfully cast Lightning with 15 power
 Insufficient power for this spell
 ```
+
+## Preserving metadata with functools.wraps
+
+Without `@wraps`, the wrapper replaces the original and the decorated function loses its identity: `greet.__name__` becomes `'wrapper'` and `greet.__doc__` becomes `None`. Applying `@wraps(func)` to the wrapper copies the original name and docstring back, keeping `help()`, debuggers, documentation generators, and test frameworks working. One line prevents a class of subtle bugs.
 
 ## `@staticmethod` vs instance methods
 
